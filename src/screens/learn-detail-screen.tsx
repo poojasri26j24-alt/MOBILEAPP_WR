@@ -13,10 +13,10 @@ export function LearnDetailScreen() {
   const router = useRouter();
   const { palette } = useThemePalette();
 
-  const topic =
+  const category =
     (id ? culturalService.getTopicById(id) : undefined) ??
     culturalService.getFeaturedTopic();
-  const questions = culturalService.getQuestionsForTopic(topic.id);
+  const learningTopics = culturalService.getLearningTopicsByCategory(category.id);
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -28,7 +28,6 @@ export function LearnDetailScreen() {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={['top', 'bottom']}>
-      {/* Top Bar with Back Navigation */}
       <View style={styles.topBar}>
         <Pressable
           onPress={handleBack}
@@ -36,48 +35,59 @@ export function LearnDetailScreen() {
           <Ionicons name="arrow-back" size={20} color={palette.text} />
         </Pressable>
         <Text style={[Typography.h3, { color: palette.text, flex: 1 }]} numberOfLines={1}>
-          {topic.title}
+          {category.title}
         </Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={[styles.heroCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-          <CulturalIllustration variant={topic.id} size={76} />
+          <CulturalIllustration variant={category.id} size={72} />
           <View style={styles.heroText}>
-            <Text style={[Typography.eyebrow, { color: palette.accent }]}>{topic.region}</Text>
-            <Text style={[Typography.h1, { color: palette.text }]}>{topic.title}</Text>
-            <Text style={[Typography.body, { color: palette.textSecondary }]}>{topic.subtitle}</Text>
+            <Text style={[Typography.eyebrow, { color: palette.accent }]}>{category.region}</Text>
+            <Text style={[Typography.h1, { color: palette.text, fontSize: 22 }]}>{category.title}</Text>
+            <Text style={[Typography.body, { color: palette.textSecondary }]}>{category.subtitle}</Text>
           </View>
         </View>
 
         <View style={[styles.highlightCard, { backgroundColor: palette.primaryLight, borderColor: palette.border }]}>
           <Text style={[Typography.eyebrow, { color: palette.primary }]}>KEY CULTURAL FACT</Text>
-          <Text style={[Typography.body, { color: palette.text }]}>{topic.factHighlight}</Text>
+          <Text style={[Typography.body, { color: palette.text }]}>{category.factHighlight}</Text>
         </View>
 
-        <Text style={[Typography.h2, { color: palette.text }]}>Cultural Insights</Text>
-        <View style={styles.insightsList}>
-          {questions.map((item, idx) => (
-            <View
-              key={item.id}
-              style={[styles.insightCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-              <View style={styles.insightHeader}>
-                <Text style={[Typography.caption, { color: palette.accent }]}>
-                  {idx + 1}. {item.region}
+        <Text style={[Typography.h2, { color: palette.text }]}>
+          Learning Topics ({learningTopics.length})
+        </Text>
+        <View style={styles.topicsList}>
+          {learningTopics.map((topic, idx) => (
+            <Pressable
+              key={topic.id}
+              onPress={() => router.push(`/topic/${topic.id}` as Href)}
+              style={({ pressed }) => [
+                styles.topicRow,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+                pressed && { opacity: 0.88 },
+              ]}>
+              <View style={[styles.indexBadge, { backgroundColor: palette.surfaceMuted }]}>
+                <Text style={[Typography.caption, { color: palette.primary }]}>{idx + 1}</Text>
+              </View>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={[Typography.h3, { color: palette.text }]}>{topic.title}</Text>
+                <Text style={[Typography.body, { color: palette.textSecondary, fontSize: 13 }]} numberOfLines={2}>
+                  {topic.introduction}
                 </Text>
               </View>
-              <Text style={[Typography.body, { color: palette.text }]}>{item.culturalInsight}</Text>
-            </View>
+              <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
+            </Pressable>
           ))}
         </View>
       </ScrollView>
 
       <View style={[styles.bottomBar, { borderTopColor: palette.border, backgroundColor: palette.background }]}>
         <Pressable
-          onPress={() => router.push(`/quiz/${topic.id}`)}
+          onPress={() => router.push(`/quiz/${category.id}`)}
           style={[styles.primaryBtn, { backgroundColor: palette.primary }]}>
           <Ionicons name="sparkles" size={18} color="#FFFFFF" />
-          <Text style={[Typography.button, { color: '#FFFFFF' }]}>Start Topic Quiz</Text>
+          <Text style={[Typography.button, { color: '#FFFFFF' }]}>Start Category Quiz</Text>
         </Pressable>
       </View>
     </SafeAreaView>
@@ -117,14 +127,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: Spacing.xs,
   },
-  insightsList: { gap: Spacing.md },
-  insightCard: {
+  topicsList: { gap: Spacing.md },
+  topicRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
     padding: Spacing.lg,
-    borderRadius: Radii.md,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    gap: Spacing.xs,
   },
-  insightHeader: { flexDirection: 'row', justifyContent: 'space-between' },
+  indexBadge: {
+    width: 32,
+    height: 32,
+    borderRadius: Radii.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   bottomBar: { padding: Spacing.xl, borderTopWidth: 1 },
   primaryBtn: {
     flexDirection: 'row',

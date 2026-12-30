@@ -5,6 +5,7 @@ import {
   CulturalSpotlight,
   CulturalTopic,
   Difficulty,
+  LearningTopic,
 } from '@/types';
 
 export const culturalService = {
@@ -24,6 +25,22 @@ export const culturalService = {
 
   getQuestionsForTopic(topicId: string): readonly CulturalQuestion[] {
     return topicRepository.getQuestionsByTopicId(topicId);
+  },
+
+  getLearningTopicsByCategory(categoryId: string): readonly LearningTopic[] {
+    return topicRepository.getLearningTopicsByCategory(categoryId);
+  },
+
+  getLearningTopicById(learningTopicId: string): LearningTopic | undefined {
+    return topicRepository.getLearningTopicById(learningTopicId);
+  },
+
+  getRelatedLearningTopics(learningTopicId: string): readonly LearningTopic[] {
+    const current = topicRepository.getLearningTopicById(learningTopicId);
+    if (!current) return [];
+    return current.relatedTopicIds
+      .map((id) => topicRepository.getLearningTopicById(id))
+      .filter((item): item is LearningTopic => Boolean(item));
   },
 
   getSpotlights(regionFilter = 'All'): readonly CulturalSpotlight[] {

@@ -2,6 +2,8 @@ import {
   CULTURAL_BADGES,
   CULTURAL_SPOTLIGHTS,
   CULTURAL_TOPICS,
+  LEARNING_TOPICS,
+  LEARNING_TOPICS_BY_ID,
   QUESTIONS_BY_TOPIC,
 } from '@/data';
 import {
@@ -9,6 +11,7 @@ import {
   CulturalQuestion,
   CulturalSpotlight,
   CulturalTopic,
+  LearningTopic,
 } from '@/types';
 
 export const topicRepository = {
@@ -22,6 +25,18 @@ export const topicRepository = {
 
   getQuestionsByTopicId(topicId: string): readonly CulturalQuestion[] {
     return QUESTIONS_BY_TOPIC[topicId] ?? [];
+  },
+
+  getAllLearningTopics(): readonly LearningTopic[] {
+    return LEARNING_TOPICS;
+  },
+
+  getLearningTopicsByCategory(categoryId: string): readonly LearningTopic[] {
+    return LEARNING_TOPICS.filter((topic) => topic.categoryId === categoryId);
+  },
+
+  getLearningTopicById(learningTopicId: string): LearningTopic | undefined {
+    return LEARNING_TOPICS_BY_ID[learningTopicId];
   },
 
   getAllSpotlights(): readonly CulturalSpotlight[] {

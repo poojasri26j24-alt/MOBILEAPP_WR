@@ -25,6 +25,18 @@ export interface CulturalQuestion {
   difficulty?: Difficulty;
 }
 
+export interface LearningTopic {
+  id: string;
+  categoryId: string;
+  title: string;
+  introduction: string;
+  importantFacts: readonly string[];
+  examples: readonly string[];
+  interestingInfo: string;
+  detailedExplanation: string;
+  relatedTopicIds: readonly string[];
+}
+
 export interface CulturalTopic {
   id: string;
   title: string;

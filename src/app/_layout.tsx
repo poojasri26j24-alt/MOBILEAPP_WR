@@ -42,6 +42,13 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="topic/[id]"
+          options={{
+            presentation: 'card',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
           name="quiz/[id]"
           options={{
             presentation: 'card',
