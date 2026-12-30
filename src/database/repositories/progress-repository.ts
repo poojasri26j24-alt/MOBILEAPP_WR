@@ -9,9 +9,15 @@ export const progressRepository = {
     );
   },
 
-  saveAttempt(attempt: QuizAttemptRecord, newlyUnlockedBadgeIds: string[]): UserProgressState {
+  saveAttempt(
+    attempt: QuizAttemptRecord,
+    newlyUnlockedBadgeIds: string[],
+    regionsExploredCount: number
+  ): UserProgressState {
     const current = this.getProgress();
     const prevTopic = current.topicProgress[attempt.topicId];
+    const today = attempt.completedAt.slice(0, 10);
+    const isSameDay = current.lastActiveDate === today;
 
     const updatedTopic = {
       topicId: attempt.topicId,
@@ -28,6 +34,11 @@ export const progressRepository = {
     const nextState: UserProgressState = {
       ...current,
       totalXp: current.totalXp + attempt.xpEarned,
+      dailyXpEarned: (isSameDay ? current.dailyXpEarned : 0) + attempt.xpEarned,
+      streakDays: isSameDay ? Math.max(current.streakDays, 1) : current.streakDays + 1,
+      lastActiveDate: today,
+      lastTopicId: attempt.topicId,
+      regionsExplored: Math.max(current.regionsExplored, regionsExploredCount),
       topicProgress: {
         ...current.topicProgress,
         [attempt.topicId]: updatedTopic,

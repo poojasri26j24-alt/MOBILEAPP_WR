@@ -21,6 +21,13 @@ export function getRankTitle(level: number): string {
   return 'CULTURAL EXPLORER';
 }
 
+export function getTimeGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good Morning';
+  if (hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}
+
 export function formatMinutes(minutes: number): string {
   return `~${minutes} min`;
 }

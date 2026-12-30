@@ -78,7 +78,11 @@ export interface QuizAttemptRecord {
 
 export interface UserProgressState {
   totalXp: number;
+  dailyXpEarned: number;
+  dailyGoalXp: number;
   streakDays: number;
+  lastActiveDate: string | null;
+  lastTopicId: string | null;
   regionsExplored: number;
   topicProgress: Record<string, TopicProgressRecord>;
   unlockedBadgeIds: string[];

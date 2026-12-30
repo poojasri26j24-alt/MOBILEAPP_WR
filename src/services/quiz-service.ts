@@ -25,25 +25,39 @@ export const quizService = {
 
     const currentProgress = progressRepository.getProgress();
     const projectedXp = currentProgress.totalXp + xpEarned;
-    const completedTopicCount = Object.keys({
+    const completedTopicIds = Object.keys({
       ...currentProgress.topicProgress,
       [topicId]: true,
-    }).length;
+    });
+
+    const uniqueRegions = new Set<string>();
+    for (const id of completedTopicIds) {
+      for (const question of topicRepository.getQuestionsByTopicId(id)) {
+        uniqueRegions.add(question.region);
+      }
+    }
 
     const newlyUnlockedBadges: string[] = [];
+    if (topicId === 'world-festivals' && accuracy === 100) {
+      newlyUnlockedBadges.push('badge-2');
+    }
     for (const badge of topicRepository.getAllBadges()) {
       if (badge.requiredXp && projectedXp >= badge.requiredXp) {
         newlyUnlockedBadges.push(badge.id);
       }
       if (
         badge.requiredCompletedTopics &&
-        completedTopicCount >= badge.requiredCompletedTopics
+        completedTopicIds.length >= badge.requiredCompletedTopics
       ) {
         newlyUnlockedBadges.push(badge.id);
       }
     }
 
-    const nextProgress = progressRepository.saveAttempt(attempt, newlyUnlockedBadges);
+    const nextProgress = progressRepository.saveAttempt(
+      attempt,
+      newlyUnlockedBadges,
+      uniqueRegions.size
+    );
     return { attempt, nextProgress };
   },
 };
