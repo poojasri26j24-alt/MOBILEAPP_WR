@@ -5,7 +5,10 @@ export type IllustrationVariant =
   | 'world-festivals'
   | 'ancient-civilizations'
   | 'culinary-heritage'
-  | 'arts-music';
+  | 'arts-music'
+  | 'onboarding-atlas'
+  | 'onboarding-quiz'
+  | 'onboarding-mastery';
 
 interface CulturalIllustrationProps {
   variant: IllustrationVariant | string;
@@ -83,6 +86,59 @@ export function CulturalIllustration({ variant, size = 56 }: CulturalIllustratio
           <Circle cx="22.5" cy="40.5" r="4" fill="#FAF5FF" />
           <Circle cx="38.5" cy="36.5" r="4" fill="#FAF5FF" />
           <Path d="M16 49C21 46 26 51 32 48C38 45 43 50 48 47" stroke="#F3E8FF" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.85" />
+        </Svg>
+      );
+
+    case 'onboarding-atlas':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 160 160" fill="none">
+          <Defs>
+            <SvgGradient id="atlasGrad" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0%" stopColor="#3730A3" />
+              <Stop offset="100%" stopColor="#0D9488" />
+            </SvgGradient>
+          </Defs>
+          <Circle cx="80" cy="80" r="68" fill="url(#atlasGrad)" fillOpacity="0.12" />
+          <Circle cx="80" cy="80" r="50" fill="url(#atlasGrad)" />
+          <Path d="M80 30C94 46 94 114 80 130M80 30C66 46 66 114 80 130" stroke="#E0E7FF" strokeWidth="2.4" strokeOpacity="0.8" />
+          <Path d="M32 80H128M40 56H120M40 104H120" stroke="#E0E7FF" strokeWidth="2.2" strokeOpacity="0.7" />
+          <Circle cx="116" cy="44" r="10" fill="#F59E0B" />
+          <Circle cx="44" cy="112" r="7" fill="#34D399" />
+        </Svg>
+      );
+
+    case 'onboarding-quiz':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 160 160" fill="none">
+          <Defs>
+            <SvgGradient id="quizCardGrad" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0%" stopColor="#D97706" />
+              <Stop offset="100%" stopColor="#EA580C" />
+            </SvgGradient>
+          </Defs>
+          <Circle cx="80" cy="80" r="68" fill="#D97706" fillOpacity="0.12" />
+          <Rect x="34" y="40" width="92" height="84" rx="20" fill="url(#quizCardGrad)" />
+          <Rect x="48" y="56" width="64" height="10" rx="5" fill="#FFFBEB" fillOpacity="0.85" />
+          <Rect x="48" y="76" width="44" height="10" rx="5" fill="#FFFBEB" fillOpacity="0.55" />
+          <Circle cx="106" cy="100" r="14" fill="#10B981" />
+          <Path d="M100 100L104 104L113 95" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+
+    case 'onboarding-mastery':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 160 160" fill="none">
+          <Defs>
+            <SvgGradient id="masteryGrad" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0%" stopColor="#4338CA" />
+              <Stop offset="100%" stopColor="#9333EA" />
+            </SvgGradient>
+          </Defs>
+          <Circle cx="80" cy="80" r="68" fill="#4338CA" fillOpacity="0.12" />
+          <Path d="M54 44H106V74C106 88.4 94.4 100 80 100C65.6 100 54 88.4 54 74V44Z" fill="url(#masteryGrad)" />
+          <Path d="M54 52H40C40 66 46 74 54 74M106 52H120C120 66 114 74 106 74" stroke="#818CF8" strokeWidth="4" strokeLinecap="round" />
+          <Path d="M80 100V116M64 118H96" stroke="#4338CA" strokeWidth="5" strokeLinecap="round" />
+          <Path d="M80 57L83.2 66.8L93 70L83.2 73.2L80 83L76.8 73.2L67 70L76.8 66.8L80 57Z" fill="#FDE68A" />
         </Svg>
       );
 
