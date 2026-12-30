@@ -29,7 +29,10 @@ export function TopicCard({ topic, variant = 'list', onPress }: TopicCardProps) 
         <Text style={[Typography.h3, styles.gridTitle, { color: palette.text }]} numberOfLines={2}>
           {topic.title}
         </Text>
-        <Text style={[Typography.caption, { color: palette.textSecondary }]}>
+        <Text style={[styles.gridDesc, { color: palette.textSecondary }]} numberOfLines={2}>
+          {topic.subtitle}
+        </Text>
+        <Text style={[Typography.caption, { color: palette.primary }]}>
           {topic.questionCount} Qs • {topic.difficulty}
         </Text>
       </Pressable>
@@ -93,6 +96,10 @@ const styles = StyleSheet.create({
   },
   gridTitle: {
     marginTop: Spacing.xs,
+  },
+  gridDesc: {
+    fontSize: 12,
+    lineHeight: 17,
   },
   listCard: {
     flexDirection: 'row',

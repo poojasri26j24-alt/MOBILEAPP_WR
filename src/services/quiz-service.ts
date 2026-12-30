@@ -38,7 +38,10 @@ export const quizService = {
     }
 
     const newlyUnlockedBadges: string[] = [];
-    if (topicId === 'world-festivals' && accuracy === 100) {
+    if (
+      (topicId === 'festivals-celebrations' || topicId === 'world-festivals') &&
+      accuracy === 100
+    ) {
       newlyUnlockedBadges.push('badge-2');
     }
     for (const badge of topicRepository.getAllBadges()) {
