@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { Href, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FilterChips, ScreenHeader, SpotlightCard } from '@/components/quizora';
@@ -36,7 +36,7 @@ export function ExploreScreen() {
             <SpotlightCard
               key={spotlight.id}
               spotlight={spotlight}
-              onPressQuiz={(topicId) => router.push(`/quiz/${topicId}`)}
+              onPressQuiz={(topicId) => router.push(`/learn/${topicId}` as Href)}
             />
           ))}
         </View>
@@ -46,8 +46,9 @@ export function ExploreScreen() {
         </Text>
         <View style={styles.list}>
           {topics.map((topic) => (
-            <View
+            <Pressable
               key={topic.id}
+              onPress={() => router.push(`/learn/${topic.id}` as Href)}
               style={[styles.factRow, { backgroundColor: palette.surface, borderColor: palette.border }]}>
               <Ionicons name="book-outline" size={20} color={palette.accent} style={{ marginTop: 2 }} />
               <View style={{ flex: 1, gap: 4 }}>
@@ -56,7 +57,8 @@ export function ExploreScreen() {
                   {topic.factHighlight}
                 </Text>
               </View>
-            </View>
+              <Ionicons name="chevron-forward" size={18} color={palette.textMuted} style={{ alignSelf: 'center' }} />
+            </Pressable>
           ))}
         </View>
       </ScrollView>

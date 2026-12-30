@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
+import { Href, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -104,7 +104,7 @@ export function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text style={[Typography.h2, { color: palette.text }]}>Cultural Pathways</Text>
-          <Pressable onPress={() => router.push('/(tabs)/quizzes')}>
+          <Pressable onPress={() => router.push('/(tabs)/quiz' as Href)}>
             <Text style={[Typography.caption, { color: palette.primary, fontSize: 13 }]}>See All</Text>
           </Pressable>
         </View>

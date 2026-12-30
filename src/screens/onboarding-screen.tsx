@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { Href, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   FlatList,
@@ -77,14 +77,29 @@ export function OnboardingScreen() {
     setActiveIndex(nextIndex);
   };
 
+  const handleBack = () => {
+    if (activeIndex > 0) {
+      const prevIndex = activeIndex - 1;
+      listRef.current?.scrollToIndex({ index: prevIndex, animated: true });
+      setActiveIndex(prevIndex);
+      return;
+    }
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/welcome' as Href);
+    }
+  };
+
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]}>
       {/* Top Bar */}
       <View style={styles.topBar}>
-        <View style={styles.brandMini}>
-          <QuizoraLogo size={32} />
+        <Pressable onPress={handleBack} style={styles.backRow}>
+          <Ionicons name="arrow-back" size={20} color={palette.text} />
+          <QuizoraLogo size={28} />
           <Text style={[styles.brandText, { color: palette.text }]}>QUIZORA</Text>
-        </View>
+        </Pressable>
         <Pressable onPress={() => router.replace('/(tabs)')}>
           <Text style={[Typography.caption, { color: palette.textSecondary, fontSize: 13 }]}>
             Skip
@@ -171,7 +186,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xxl,
     paddingVertical: Spacing.md,
   },
-  brandMini: {
+  backRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,

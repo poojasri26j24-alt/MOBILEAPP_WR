@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -29,6 +29,14 @@ export function QuizPlayerScreen() {
     restart,
   } = useQuizSession(id);
 
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)/quiz' as Href);
+    }
+  };
+
   if (completed || !currentQuestion) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]}>
@@ -39,7 +47,7 @@ export function QuizPlayerScreen() {
           accuracy={accuracy}
           earnedXp={earnedXp}
           onRestart={restart}
-          onExit={() => router.back()}
+          onExit={handleBack}
         />
       </SafeAreaView>
     );
@@ -49,7 +57,7 @@ export function QuizPlayerScreen() {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={['top', 'bottom']}>
       <View style={styles.topBar}>
         <Pressable
-          onPress={() => router.back()}
+          onPress={handleBack}
           style={[styles.closeBtn, { backgroundColor: palette.surface, borderColor: palette.border }]}>
           <Ionicons name="close" size={20} color={palette.text} />
         </Pressable>
