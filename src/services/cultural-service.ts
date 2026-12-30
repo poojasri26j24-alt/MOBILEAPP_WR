@@ -43,6 +43,61 @@ export const culturalService = {
       .filter((item): item is LearningTopic => Boolean(item));
   },
 
+  searchCategories(query: string): readonly CulturalTopic[] {
+    const q = query.trim().toLowerCase();
+    const all = topicRepository.getAllTopics();
+    if (!q) return all;
+    return all.filter(
+      (cat) =>
+        cat.title.toLowerCase().includes(q) ||
+        cat.subtitle.toLowerCase().includes(q) ||
+        cat.region.toLowerCase().includes(q)
+    );
+  },
+
+  searchAndFilterTopics(params: {
+    query: string;
+    categoryId: string;
+    sortBy: 'default' | 'az' | 'za' | 'bookmarked';
+    bookmarkedIds: readonly string[];
+    onlyBookmarked: boolean;
+  }): readonly LearningTopic[] {
+    const q = params.query.trim().toLowerCase();
+    let list = [...topicRepository.getAllLearningTopics()];
+
+    if (params.categoryId !== 'all') {
+      list = list.filter((item) => item.categoryId === params.categoryId);
+    }
+
+    if (params.onlyBookmarked) {
+      list = list.filter((item) => params.bookmarkedIds.includes(item.id));
+    }
+
+    if (q) {
+      list = list.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.introduction.toLowerCase().includes(q) ||
+          item.importantFacts.some((f) => f.toLowerCase().includes(q)) ||
+          item.examples.some((e) => e.toLowerCase().includes(q))
+      );
+    }
+
+    if (params.sortBy === 'az') {
+      list.sort((a, b) => a.title.localeCompare(b.title));
+    } else if (params.sortBy === 'za') {
+      list.sort((a, b) => b.title.localeCompare(a.title));
+    } else if (params.sortBy === 'bookmarked') {
+      list.sort((a, b) => {
+        const aFav = params.bookmarkedIds.includes(a.id) ? 1 : 0;
+        const bFav = params.bookmarkedIds.includes(b.id) ? 1 : 0;
+        return bFav - aFav;
+      });
+    }
+
+    return list;
+  },
+
   getSpotlights(regionFilter = 'All'): readonly CulturalSpotlight[] {
     const all = topicRepository.getAllSpotlights();
     if (regionFilter === 'All') return all;

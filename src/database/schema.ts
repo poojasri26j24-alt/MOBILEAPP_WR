@@ -15,4 +15,6 @@ export const INITIAL_USER_PROGRESS: UserProgressState = {
   topicProgress: {},
   unlockedBadgeIds: ['badge-1'],
   recentAttempts: [],
+  bookmarkedTopicIds: [],
+  recentTopicIds: [],
 };

@@ -55,4 +55,32 @@ export const progressRepository = {
     dbClient.reset();
     return this.getProgress();
   },
+
+  toggleBookmarkTopic(topicId: string): UserProgressState {
+    const current = this.getProgress();
+    const exists = current.bookmarkedTopicIds.includes(topicId);
+    const bookmarkedTopicIds = exists
+      ? current.bookmarkedTopicIds.filter((id) => id !== topicId)
+      : [topicId, ...current.bookmarkedTopicIds];
+    const nextState: UserProgressState = {
+      ...current,
+      bookmarkedTopicIds,
+    };
+    dbClient.set(DB_STORAGE_KEYS.USER_PROGRESS, nextState);
+    return nextState;
+  },
+
+  recordTopicOpened(topicId: string): UserProgressState {
+    const current = this.getProgress();
+    const recentTopicIds = [
+      topicId,
+      ...current.recentTopicIds.filter((id) => id !== topicId),
+    ].slice(0, 8);
+    const nextState: UserProgressState = {
+      ...current,
+      recentTopicIds,
+    };
+    dbClient.set(DB_STORAGE_KEYS.USER_PROGRESS, nextState);
+    return nextState;
+  },
 };

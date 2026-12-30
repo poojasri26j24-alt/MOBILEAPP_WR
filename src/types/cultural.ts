@@ -99,4 +99,6 @@ export interface UserProgressState {
   topicProgress: Record<string, TopicProgressRecord>;
   unlockedBadgeIds: string[];
   recentAttempts: QuizAttemptRecord[];
+  bookmarkedTopicIds: string[];
+  recentTopicIds: string[];
 }

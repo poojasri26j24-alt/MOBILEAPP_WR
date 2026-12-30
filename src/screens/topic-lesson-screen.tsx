@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Href, useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,17 +8,24 @@ import { CulturalIllustration } from '@/components/quizora';
 import { Radii, Spacing, Typography } from '@/constants/quizora-theme';
 import { useThemePalette } from '@/hooks/use-theme-palette';
 import { culturalService } from '@/services';
+import { progressStore, useProgressStore } from '@/stores';
 
 export function TopicLessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { palette } = useThemePalette();
+  const progress = useProgressStore();
 
   const lesson =
     (id ? culturalService.getLearningTopicById(id) : undefined) ??
     culturalService.getLearningTopicsByCategory('indian-culture')[0];
   const category = culturalService.getTopicById(lesson.categoryId);
   const relatedTopics = culturalService.getRelatedLearningTopics(lesson.id);
+  const isBookmarked = progress.bookmarkedTopicIds.includes(lesson.id);
+
+  useEffect(() => {
+    progressStore.recordTopicOpened(lesson.id);
+  }, [lesson.id]);
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -39,6 +47,15 @@ export function TopicLessonScreen() {
         <Text style={[Typography.h3, { color: palette.text, flex: 1 }]} numberOfLines={1}>
           {category?.title ?? 'Cultural Topic'}
         </Text>
+        <Pressable
+          onPress={() => progressStore.toggleBookmarkTopic(lesson.id)}
+          style={[styles.backBtn, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+          <Ionicons
+            name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
+            size={20}
+            color={isBookmarked ? palette.accent : palette.text}
+          />
+        </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>

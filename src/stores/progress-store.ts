@@ -38,6 +38,16 @@ export const progressStore = {
     snapshot = progressRepository.resetProgress();
     emitChange();
   },
+
+  toggleBookmarkTopic(topicId: string) {
+    snapshot = progressRepository.toggleBookmarkTopic(topicId);
+    emitChange();
+  },
+
+  recordTopicOpened(topicId: string) {
+    snapshot = progressRepository.recordTopicOpened(topicId);
+    emitChange();
+  },
 };
 
 export function useProgressStore(): UserProgressState {
