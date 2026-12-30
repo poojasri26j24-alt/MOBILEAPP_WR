@@ -1,12 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { Platform, useColorScheme } from 'react-native';
+import { Platform } from 'react-native';
 
-import { QuizoraColors } from '@/constants/quizora-theme';
+import { useThemePalette } from '@/hooks/use-theme-palette';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  const palette = colorScheme === 'dark' ? QuizoraColors.dark : QuizoraColors.light;
+  const { palette } = useThemePalette();
 
   return (
     <Tabs
@@ -21,7 +20,7 @@ export default function TabLayout() {
           height: Platform.OS === 'android' ? 64 : 84,
           paddingBottom: Platform.OS === 'android' ? 10 : 24,
           paddingTop: 8,
-          elevation: 8,
+          elevation: 6,
         },
         tabBarLabelStyle: {
           fontSize: 12,

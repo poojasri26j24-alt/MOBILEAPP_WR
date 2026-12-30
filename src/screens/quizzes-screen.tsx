@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FilterChips, TopicCard } from '@/components/quizora';
+import { FilterChips, ScreenHeader, TopicCard } from '@/components/quizora';
 import { DIFFICULTY_OPTIONS } from '@/constants/quiz-config';
+import { Spacing } from '@/constants/quizora-theme';
 import { useCulturalCatalog } from '@/hooks/use-cultural-catalog';
 import { useThemePalette } from '@/hooks/use-theme-palette';
 import { Difficulty } from '@/types';
@@ -18,11 +19,11 @@ export function QuizzesScreen() {
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.eyebrow, { color: palette.accent }]}>INTERACTIVE QUIZZES</Text>
-        <Text style={[styles.title, { color: palette.text }]}>Quiz Hub</Text>
-        <Text style={[styles.subtitle, { color: palette.textSecondary }]}>
-          Select a cultural deck to earn XP and unlock regional insights.
-        </Text>
+        <ScreenHeader
+          eyebrow="INTERACTIVE QUIZZES"
+          title="Quiz Hub"
+          subtitle="Select a cultural deck to earn XP and unlock regional insights."
+        />
 
         <FilterChips
           options={DIFFICULTY_OPTIONS}
@@ -47,9 +48,6 @@ export function QuizzesScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  scrollContent: { padding: 20, paddingBottom: 32, gap: 16 },
-  eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 1.6 },
-  title: { fontSize: 26, fontWeight: '800', marginTop: -8 },
-  subtitle: { fontSize: 14, lineHeight: 20, marginTop: -6 },
-  deckList: { gap: 14 },
+  scrollContent: { padding: Spacing.xl, paddingBottom: 32, gap: Spacing.lg },
+  deckList: { gap: Spacing.md },
 });

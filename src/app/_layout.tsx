@@ -2,16 +2,13 @@ import { DarkTheme, DefaultTheme, ThemeProvider, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
 
-import { QuizoraColors } from '@/constants/quizora-theme';
+import { useThemePalette } from '@/hooks/use-theme-palette';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-  const palette = isDark ? QuizoraColors.dark : QuizoraColors.light;
+  const { palette, isDark } = useThemePalette();
 
   useEffect(() => {
     SplashScreen.hideAsync();

@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FilterChips, SpotlightCard } from '@/components/quizora';
+import { FilterChips, ScreenHeader, SpotlightCard } from '@/components/quizora';
 import { EXPLORE_REGION_FILTERS } from '@/constants/quiz-config';
+import { Radii, Spacing, Typography } from '@/constants/quizora-theme';
 import { useCulturalCatalog } from '@/hooks/use-cultural-catalog';
 import { useThemePalette } from '@/hooks/use-theme-palette';
 
@@ -18,11 +19,11 @@ export function ExploreScreen() {
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.eyebrow, { color: palette.accent }]}>CULTURAL ATLAS</Text>
-        <Text style={[styles.title, { color: palette.text }]}>Explore Traditions</Text>
-        <Text style={[styles.subtitle, { color: palette.textSecondary }]}>
-          Dive into living heritage, ancient records, and global crafts before testing your knowledge.
-        </Text>
+        <ScreenHeader
+          eyebrow="CULTURAL ATLAS"
+          title="Explore Traditions"
+          subtitle="Dive into living heritage, ancient records, and global crafts before testing your knowledge."
+        />
 
         <FilterChips
           options={EXPLORE_REGION_FILTERS}
@@ -40,16 +41,20 @@ export function ExploreScreen() {
           ))}
         </View>
 
-        <Text style={[styles.sectionTitle, { color: palette.text }]}>Did You Know?</Text>
+        <Text style={[Typography.h2, { color: palette.text, marginTop: Spacing.xs }]}>
+          Did You Know?
+        </Text>
         <View style={styles.list}>
           {topics.map((topic) => (
             <View
               key={topic.id}
-              style={[styles.factRow, { backgroundColor: palette.surfaceElevated, borderColor: palette.border }]}>
+              style={[styles.factRow, { backgroundColor: palette.surface, borderColor: palette.border }]}>
               <Ionicons name="book-outline" size={20} color={palette.accent} style={{ marginTop: 2 }} />
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={[styles.factTopic, { color: palette.text }]}>{topic.title}</Text>
-                <Text style={[styles.factDesc, { color: palette.textSecondary }]}>{topic.factHighlight}</Text>
+                <Text style={[Typography.h3, { color: palette.text, fontSize: 15 }]}>{topic.title}</Text>
+                <Text style={[Typography.body, { color: palette.textSecondary, fontSize: 13 }]}>
+                  {topic.factHighlight}
+                </Text>
               </View>
             </View>
           ))}
@@ -61,13 +66,13 @@ export function ExploreScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  scrollContent: { padding: 20, paddingBottom: 32, gap: 16 },
-  eyebrow: { fontSize: 12, fontWeight: '800', letterSpacing: 1.6 },
-  title: { fontSize: 26, fontWeight: '800', marginTop: -8 },
-  subtitle: { fontSize: 14, lineHeight: 20, marginTop: -6 },
-  list: { gap: 14 },
-  sectionTitle: { fontSize: 18, fontWeight: '800', marginTop: 8 },
-  factRow: { flexDirection: 'row', gap: 12, padding: 15, borderRadius: 16, borderWidth: 1 },
-  factTopic: { fontSize: 14, fontWeight: '700' },
-  factDesc: { fontSize: 13, lineHeight: 19 },
+  scrollContent: { padding: Spacing.xl, paddingBottom: 32, gap: Spacing.lg },
+  list: { gap: Spacing.md },
+  factRow: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+    padding: Spacing.lg,
+    borderRadius: Radii.md,
+    borderWidth: 1,
+  },
 });

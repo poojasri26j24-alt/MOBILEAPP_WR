@@ -1,26 +1,38 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScreenHeader } from '@/components/quizora';
+import { Radii, Spacing, Typography } from '@/constants/quizora-theme';
 import { useCulturalCatalog, useLearnerSummary } from '@/hooks/use-cultural-catalog';
 import { useThemePalette } from '@/hooks/use-theme-palette';
+import { ThemePreference, themeStore, useThemePreference } from '@/stores';
+
+const THEME_OPTIONS: { label: string; value: ThemePreference; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { label: 'System', value: 'system', icon: 'phone-portrait-outline' },
+  { label: 'Light', value: 'light', icon: 'sunny-outline' },
+  { label: 'Dark', value: 'dark', icon: 'moon-outline' },
+];
 
 export function ProfileScreen() {
   const { palette } = useThemePalette();
+  const themePreference = useThemePreference();
   const { topics, badges } = useCulturalCatalog();
   const { progress, level, rankTitle } = useLearnerSummary();
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScreenHeader eyebrow="LEARNER PROFILE" title="Your Journey" />
+
         <LinearGradient
-          colors={['#1E1B4B', '#312E81']}
+          colors={['#1E1B4B', '#3730A3']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.profileBanner}>
           <View style={styles.avatarCircle}>
-            <Ionicons name="compass" size={32} color="#FDE68A" />
+            <Ionicons name="compass" size={30} color="#FDE68A" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.rankBadge}>{rankTitle} • LVL {level}</Text>
@@ -31,8 +43,42 @@ export function ProfileScreen() {
           </View>
         </LinearGradient>
 
+        {/* Appearance / Theme Switcher */}
         <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
-          <Text style={[styles.sectionTitle, { color: palette.text }]}>Cultural Mastery</Text>
+          <Text style={[Typography.h3, { color: palette.text }]}>Appearance</Text>
+          <View style={styles.themeRow}>
+            {THEME_OPTIONS.map((option) => {
+              const active = themePreference === option.value;
+              return (
+                <Pressable
+                  key={option.value}
+                  onPress={() => themeStore.setPreference(option.value)}
+                  style={[
+                    styles.themeBtn,
+                    {
+                      backgroundColor: active ? palette.primary : palette.surfaceMuted,
+                    },
+                  ]}>
+                  <Ionicons
+                    name={option.icon}
+                    size={16}
+                    color={active ? '#FFFFFF' : palette.textSecondary}
+                  />
+                  <Text
+                    style={[
+                      Typography.caption,
+                      { color: active ? '#FFFFFF' : palette.textSecondary },
+                    ]}>
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+
+        <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+          <Text style={[Typography.h3, { color: palette.text }]}>Cultural Mastery</Text>
           <View style={styles.masteryList}>
             {topics.map((topic) => {
               const record = progress.topicProgress[topic.id];
@@ -43,7 +89,7 @@ export function ProfileScreen() {
                 <View key={topic.id} style={styles.masteryItem}>
                   <View style={styles.masteryLabelRow}>
                     <Text style={[styles.masteryLabel, { color: palette.text }]}>{topic.title}</Text>
-                    <Text style={[styles.masteryPct, { color: palette.textSecondary }]}>{pct}%</Text>
+                    <Text style={[Typography.caption, { color: palette.textSecondary }]}>{pct}%</Text>
                   </View>
                   <View style={[styles.track, { backgroundColor: palette.surfaceMuted }]}>
                     <View
@@ -59,7 +105,7 @@ export function ProfileScreen() {
           </View>
         </View>
 
-        <Text style={[styles.badgesHeading, { color: palette.text }]}>Achievements</Text>
+        <Text style={[Typography.h2, { color: palette.text }]}>Achievements</Text>
         <View style={styles.badgesGrid}>
           {badges.map((badge) => {
             const unlocked = progress.unlockedBadgeIds.includes(badge.id);
@@ -85,8 +131,12 @@ export function ProfileScreen() {
                     color={unlocked ? palette.accent : palette.textMuted}
                   />
                 </View>
-                <Text style={[styles.badgeTitle, { color: palette.text }]}>{badge.title}</Text>
-                <Text style={[styles.badgeDesc, { color: palette.textSecondary }]}>{badge.description}</Text>
+                <Text style={[Typography.h3, { color: palette.text, fontSize: 14 }]}>
+                  {badge.title}
+                </Text>
+                <Text style={[styles.badgeDesc, { color: palette.textSecondary }]}>
+                  {badge.description}
+                </Text>
               </View>
             );
           })}
@@ -98,25 +148,61 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  scrollContent: { padding: 20, paddingBottom: 32, gap: 18 },
-  profileBanner: { flexDirection: 'row', alignItems: 'center', gap: 16, padding: 20, borderRadius: 24 },
-  avatarCircle: { width: 62, height: 62, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' },
+  scrollContent: { padding: Spacing.xl, paddingBottom: 32, gap: Spacing.lg },
+  profileBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.lg,
+    padding: Spacing.xl,
+    borderRadius: Radii.xl,
+  },
+  avatarCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: Radii.lg,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   rankBadge: { color: '#FDE68A', fontSize: 11, fontWeight: '800', letterSpacing: 1.1 },
-  learnerName: { color: '#FFFFFF', fontSize: 22, fontWeight: '800', marginTop: 2 },
+  learnerName: { color: '#FFFFFF', fontSize: 21, fontWeight: '800', marginTop: 2 },
   learnerSub: { color: 'rgba(255,255,255,0.82)', fontSize: 13, marginTop: 2 },
-  sectionCard: { padding: 18, borderRadius: 20, borderWidth: 1, gap: 14 },
-  sectionTitle: { fontSize: 17, fontWeight: '800' },
-  masteryList: { gap: 14 },
+  sectionCard: {
+    padding: Spacing.lg,
+    borderRadius: Radii.lg,
+    borderWidth: 1,
+    gap: Spacing.md,
+  },
+  themeRow: { flexDirection: 'row', gap: Spacing.sm },
+  themeBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: Radii.sm,
+  },
+  masteryList: { gap: Spacing.md },
   masteryItem: { gap: 6 },
   masteryLabelRow: { flexDirection: 'row', justifyContent: 'space-between' },
   masteryLabel: { fontSize: 14, fontWeight: '600' },
-  masteryPct: { fontSize: 13, fontWeight: '700' },
-  track: { height: 8, borderRadius: 999, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 999 },
-  badgesHeading: { fontSize: 18, fontWeight: '800' },
-  badgesGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  badgeCard: { width: '48%', padding: 16, borderRadius: 18, borderWidth: 1, gap: 8 },
-  badgeIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  badgeTitle: { fontSize: 14, fontWeight: '800' },
+  track: { height: 8, borderRadius: Radii.pill, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: Radii.pill },
+  badgesGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md },
+  badgeCard: {
+    width: '48%',
+    padding: Spacing.lg,
+    borderRadius: Radii.lg,
+    borderWidth: 1,
+    gap: Spacing.sm,
+  },
+  badgeIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: Radii.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   badgeDesc: { fontSize: 12, lineHeight: 17 },
 });

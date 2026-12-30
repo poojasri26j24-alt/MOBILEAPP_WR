@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Radii, Spacing, Typography } from '@/constants/quizora-theme';
 import { useThemePalette } from '@/hooks/use-theme-palette';
 import { CulturalTopic } from '@/types';
 import { formatMinutes } from '@/utils/quiz-helpers';
+import { CulturalIllustration } from './cultural-illustration';
 
 interface TopicCardProps {
   topic: CulturalTopic;
@@ -24,17 +25,11 @@ export function TopicCard({ topic, variant = 'list', onPress }: TopicCardProps) 
           { backgroundColor: palette.surface, borderColor: palette.border },
           pressed && styles.pressed,
         ]}>
-        <LinearGradient
-          colors={topic.gradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.gridIconCircle}>
-          <Ionicons name={topic.icon as keyof typeof Ionicons.glyphMap} size={22} color="#FFFFFF" />
-        </LinearGradient>
-        <Text style={[styles.gridTitle, { color: palette.text }]} numberOfLines={2}>
+        <CulturalIllustration variant={topic.id} size={48} />
+        <Text style={[Typography.h3, styles.gridTitle, { color: palette.text }]} numberOfLines={2}>
           {topic.title}
         </Text>
-        <Text style={[styles.gridMeta, { color: palette.textSecondary }]}>
+        <Text style={[Typography.caption, { color: palette.textSecondary }]}>
           {topic.questionCount} Qs • {topic.difficulty}
         </Text>
       </Pressable>
@@ -49,17 +44,11 @@ export function TopicCard({ topic, variant = 'list', onPress }: TopicCardProps) 
         { backgroundColor: palette.surface, borderColor: palette.border },
         pressed && styles.pressed,
       ]}>
-      <LinearGradient
-        colors={topic.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.listIconBox}>
-        <Ionicons name={topic.icon as keyof typeof Ionicons.glyphMap} size={26} color="#FFFFFF" />
-      </LinearGradient>
+      <CulturalIllustration variant={topic.id} size={60} />
 
       <View style={styles.listInfo}>
         <View style={styles.listHeaderRow}>
-          <Text style={[styles.listTitle, { color: palette.text }]}>{topic.title}</Text>
+          <Text style={[Typography.h3, styles.listTitle, { color: palette.text }]}>{topic.title}</Text>
           <View style={[styles.levelBadge, { backgroundColor: palette.surfaceMuted }]}>
             <Text style={[styles.levelText, { color: palette.primary }]}>{topic.difficulty}</Text>
           </View>
@@ -97,61 +86,39 @@ export function TopicCard({ topic, variant = 'list', onPress }: TopicCardProps) 
 const styles = StyleSheet.create({
   gridCard: {
     width: '48%',
-    padding: 16,
-    borderRadius: 20,
+    padding: Spacing.lg,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    gap: 10,
-  },
-  gridIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
+    gap: Spacing.sm,
   },
   gridTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    lineHeight: 20,
-  },
-  gridMeta: {
-    fontSize: 12,
-    fontWeight: '500',
+    marginTop: Spacing.xs,
   },
   listCard: {
     flexDirection: 'row',
-    padding: 16,
-    borderRadius: 20,
+    padding: Spacing.lg,
+    borderRadius: Radii.lg,
     borderWidth: 1,
-    gap: 14,
+    gap: Spacing.md,
     alignItems: 'center',
-  },
-  listIconBox: {
-    width: 58,
-    height: 58,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   listInfo: {
     flex: 1,
-    gap: 6,
+    gap: 5,
   },
   listHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.sm,
   },
   listTitle: {
-    fontSize: 16,
-    fontWeight: '800',
     flex: 1,
   },
   levelBadge: {
     paddingHorizontal: 9,
     paddingVertical: 4,
-    borderRadius: 999,
+    borderRadius: Radii.pill,
   },
   levelText: {
     fontSize: 11,
@@ -164,7 +131,7 @@ const styles = StyleSheet.create({
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: Spacing.md,
     marginTop: 2,
   },
   metaItem: {
@@ -177,6 +144,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.88,
-    transform: [{ scale: 0.988 }],
   },
 });
